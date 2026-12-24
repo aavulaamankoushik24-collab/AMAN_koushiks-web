@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Aman Koushik's student portfolio featuring Python, machine learning, and C programming projects.">
+<title>Aman Koushik | Student Developer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--surface:#111c2d;--line:#26364b;--text:#edf4fb;--muted:#a6b5c8;--blue:#78b7ff;--mint:#73e4c4;--gold:#ffd474;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#123354 0,transparent 34%),radial-gradient(ellipse at 10% 30%,#14263a 0,transparent 30%),var(--bg);color:var(--text);line-height:1.65}
+a{color:inherit}
+.wrap{width:min(1100px,calc(100% - 40px));margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:#0b1220df;backdrop-filter:blur(16px);border-bottom:1px solid #26364b99}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.brand b{color:var(--mint)}
+.links{display:flex;align-items:center;gap:25px}
+.links a{font-size:13px;text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:9px;color:var(--mint);background:#73e4c412;border:1px solid #73e4c43a;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em}
+.hero{padding:106px 0 92px;display:grid;grid-template-columns:1fr 270px;gap:55px;align-items:center}
+h1{font-size:clamp(48px,8vw,84px);line-height:.98;letter-spacing:-.065em;margin:20px 0 23px}
+h1 span{color:var(--blue)}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.7;color:#c0ccdc;max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:11px 17px;border-radius:11px;font-size:14px;font-weight:750;border:1px solid var(--line);background:#122035}
+.button.primary{background:var(--blue);color:#0a1726;border-color:var(--blue)}
+.button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.profile-card{border:1px solid #36506b;background:linear-gradient(155deg,#1a2b40,#101a2a);border-radius:22px;padding:22px;box-shadow:0 24px 70px #0004}
+.avatar{width:60px;height:60px;border-radius:18px;background:linear-gradient(140deg,#77b7ff,#73e4c4);display:grid;place-items:center;color:#081625;font-size:22px;font-weight:850;margin-bottom:28px}
+.profile-card h2{font-size:18px;margin:0}
+.profile-card p{font-size:13px;color:var(--muted);margin:5px 0 17px}
+.stat{padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.stat strong{color:var(--text)}
+section{scroll-margin-top:90px;padding:32px 0 66px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:800}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.04em;margin:7px 0 0}
+.section-head p{max-width:450px;color:var(--muted);font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.project{min-height:265px;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(160deg,#121e30,#0e1725);display:flex;flex-direction:column}
+.project:hover{border-color:#547391;transform:translateY(-2px);transition:transform .2s,border-color .2s}
+.project-top{display:flex;justify-content:space-between;align-items:center}
+.project-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#78b7ff19;color:var(--blue);font-size:20px}
+.tag{font-size:10px;border:1px solid #73e4c43a;color:var(--mint);border-radius:999px;padding:4px 8px}
+.project h3{font-size:17px;line-height:1.3;margin:22px 0 7px}
+.project p{color:var(--muted);font-size:13px;margin:0 0 17px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{background:#ffffff09;border:1px solid #ffffff12;color:#c6d3e1;padding:4px 8px;border-radius:7px;font-size:10px}
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:start}
+.about p{color:#bbc8d8;max-width:650px}
+.skills{display:flex;flex-wrap:wrap;gap:9px}
+.skills span{padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:#d8e4ef}
+.note{font-size:12px;color:var(--muted);margin-top:15px}
+.contact-box{border:1px solid #38526b;background:linear-gradient(120deg,#142941,#111b2a);border-radius:19px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.contact-box p{color:var(--muted);margin:7px 0 0}
+footer{border-top:1px solid var(--line);color:#8393a7;font-size:11px;padding:22px 0 30px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:78px 0 56px}.profile-card{max-width:420px}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1100px)}.links{gap:13px}.links a{font-size:12px}.links a:nth-child(2){display:none}.hero{padding-top:62px}.grid{grid-template-columns:1fr}.project{min-height:225px}.section-head{display:block}.section-head p{margin-top:12px}.contact-box{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#home">AK<b>.</b></a>
+<div class="links">
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+<div>
+<div class="pill"><span aria-hidden="true">●</span> STUDENT DEVELOPER</div>
+<h1>Hi, I’m Aman<br><span>Koushik.</span></h1>
+<p class="lead">I’m learning Python, machine learning, and C programming by building practical projects and exploring how data can solve problems.</p>
+<div class="actions">
+<a class="button primary" href="#projects">Explore my projects ↓</a>
+<a class="button" href="#contact">Get in touch</a>
+</div>
+</div>
+<aside class="profile-card">
+<div class="avatar" aria-hidden="true">AK</div>
+<h2>Aman Koushik</h2>
+<p>Student · AI/ML learner · Developer</p>
+<div class="stat"><strong>Current focus</strong><br>Classification, model evaluation, and clean code</div>
+</aside>
+</section>
+
+<section id="projects">
+<div class="section-head">
+<div><div class="kicker">Selected work</div><h2>Projects I’m learning from</h2></div>
+<p>Small, hands-on projects built while learning programming and machine learning.</p>
+</div>
+<div class="grid">
+<article class="project">
+<div class="project-top"><div class="project-icon" aria-hidden="true">◎</div><span class="tag">Machine learning</span></div>
+<h3>Breast Cancer Classification</h3>
+<p>A binary classification practice project using logistic regression, model metrics, a confusion matrix, ROC-AUC, and threshold comparisons.</p>
+<div class="stack"><span>Python</span><span>scikit-learn</span><span>pandas</span><span>Matplotlib</span></div>
+</article>
+<article class="project">
+<div class="project-top"><div class="project-icon" aria-hidden="true">⌘</div><span class="tag">Machine learning</span></div>
+<h3>Decision Trees &amp; Random Forests</h3>
+<p>Exploring tree depth, overfitting, feature importance, model comparisons, and cross-validation with a classification dataset.</p>
+<div class="stack"><span>Python</span><span>scikit-learn</span><span>Model evaluation</span></div>
+</article>
+<article class="project">
+<div class="project-top"><div class="project-icon" aria-hidden="true">C</div><span class="tag">Programming</span></div>
+<h3>C Programming Practice</h3>
+<p>A set of practical exercises covering arrays, pointers, strings, sorting, searching, and basic numeric problems.</p>
+<div class="stack"><span>C</span><span>Problem solving</span><span>Algorithms</span></div>
+</article>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<div>
+<div class="kicker">A little about me</div>
+<h2>Curious, practical, and always learning.</h2>
+<p>I enjoy turning concepts into small working programs. Lately, I’ve been learning how classification models make predictions, how to evaluate them, and how programming fundamentals fit together.</p>
+<p>My goal is to keep building, understand the reasoning behind my code, and get better with each project.</p>
+</div>
+<div>
+<div class="kicker">Tools &amp; topics</div>
+<h2>What I’m exploring</h2>
+<div class="skills" style="margin-top:18px">
+<span>Python</span><span>C</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>scikit-learn</span><span>Classification</span><span>Decision Trees</span><span>GitHub</span>
+</div>
+<p class="note">Skills shown reflect topics covered in my learning projects.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="kicker">Contact</div>
+<div class="contact-box">
+<div><h2>Let’s connect.</h2><p>For project conversations, you can find me on GitHub.</p></div>
+<a class="button primary" href="https://github.com/aavulaamankoushik24-collab" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Aman Koushik · Built as a learning portfolio</div></footer>
+</body>
+</html>
